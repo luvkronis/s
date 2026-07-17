@@ -2,9 +2,8 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>PANDORA BOX: THE INFINITE CHAOS EMPIRE</title>
-    <!-- ใช้ Google Fonts เพื่อความหรูหราลึกลับสไตล์ Cyberpunk -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Orbitron:wght@600;900&family=Prompt:wght@300;600&display=swap" rel="stylesheet">
@@ -24,6 +23,7 @@
             margin: 0;
             padding: 0;
             user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -33,12 +33,11 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            overflow: hidden;
+            overflow-x: hidden;
             font-family: 'Prompt', sans-serif;
             position: relative;
         }
 
-        /* --- BACKGROUND LAYER --- */
         #chaosCanvas {
             position: fixed;
             top: 0;
@@ -49,67 +48,59 @@
             pointer-events: none;
         }
 
-        /* --- SVG FILTER FOR PIXEL TEARING GLITCH --- */
         .glitch-tear-active {
             filter: url(#glitch-displace);
         }
 
-        /* --- CORE INTERFACE WRAPPER --- */
+        /* --- RESPONSIVE APP WRAPPER --- */
         .app-wrapper {
             position: relative;
             z-index: 10;
             width: 100%;
-            max-width: 1100px;
+            max-width: 1200px;
             display: grid;
-            grid-template-columns: 350px 1fr;
-            gap: 30px;
-            padding: 30px;
-            height: 100vh;
+            grid-template-columns: 360px 1fr;
+            gap: 20px;
+            padding: 20px;
+            min-height: 100vh;
             align-items: center;
-            transition: all 1s ease-in-out;
+            transition: all 0.5s ease-in-out;
         }
 
         .app-wrapper.fade-out {
             opacity: 0;
-            transform: scale(0.9) rotateY(10deg);
+            transform: scale(0.9);
             pointer-events: none;
         }
 
-        /* --- LEFT SIDE: PANDORA'S CONSOLE (LIST MANAGER) --- */
+        /* --- CONSOLE PANEL (LEFT / TOP ON MOBILE) --- */
         .console-panel {
             background: rgba(8, 4, 15, 0.85);
             border: 2px solid var(--chaos-purple);
-            box-shadow: 0 0 25px rgba(112, 0, 255, 0.3), inset 0 0 15px rgba(112, 0, 255, 0.1);
+            box-shadow: 0 0 25px rgba(112, 0, 255, 0.3);
             border-radius: 16px;
             padding: 20px;
-            height: calc(100vh - 60px);
+            height: calc(100vh - 40px);
             display: flex;
             flex-direction: column;
             gap: 15px;
             backdrop-filter: blur(15px);
-            position: relative;
-        }
-
-        .console-header {
-            text-align: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding-bottom: 10px;
         }
 
         .console-header h2 {
             font-family: 'Cinzel', serif;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             letter-spacing: 2px;
             color: var(--chaos-neon);
             text-shadow: 0 0 10px var(--chaos-neon);
+            text-align: center;
         }
 
-        /* Group Presets Selection */
         .preset-section {
             background: rgba(0, 0, 0, 0.4);
             border: 1px dashed var(--chaos-purple);
             border-radius: 8px;
-            padding: 10px;
+            padding: 12px;
         }
 
         .preset-select-wrapper {
@@ -123,13 +114,13 @@
             background: #000;
             border: 1px solid var(--chaos-purple);
             color: #fff;
-            padding: 6px 10px;
-            border-radius: 4px;
+            padding: 8px 12px;
+            border-radius: 6px;
             outline: none;
             cursor: pointer;
+            font-size: 0.9rem;
         }
 
-        /* Input Controls */
         .input-group {
             display: flex;
             gap: 8px;
@@ -137,54 +128,37 @@
 
         input[type="text"] {
             flex: 1;
-            padding: 10px 12px;
+            padding: 12px;
             background: rgba(0, 0, 0, 0.6);
             border: 1px solid var(--chaos-pink);
-            border-radius: 6px;
+            border-radius: 8px;
             color: #fff;
-            font-size: 0.95rem;
-        }
-
-        input[type="text"]:focus {
-            box-shadow: 0 0 12px var(--chaos-pink);
-            border-color: #fff;
+            font-size: 1rem;
         }
 
         .btn {
-            padding: 10px 15px;
+            padding: 12px 18px;
             border: none;
-            border-radius: 6px;
+            border-radius: 8px;
             font-weight: bold;
             cursor: pointer;
             transition: all 0.3s;
             color: #fff;
             font-family: 'Orbitron', sans-serif;
             text-transform: uppercase;
-            font-size: 0.8rem;
+            font-size: 0.85rem;
         }
 
         .btn-pink { background: linear-gradient(45deg, var(--chaos-pink), #ff00c8); }
-        .btn-pink:hover { transform: scale(1.05); box-shadow: 0 0 15px var(--chaos-pink); }
-
         .btn-neon { background: linear-gradient(45deg, var(--chaos-neon), #00bfff); color: #000; }
-        .btn-neon:hover { transform: scale(1.05); box-shadow: 0 0 15px var(--chaos-neon); }
 
-        /* Names Display List */
         .scrollable-list {
             flex: 1;
             overflow-y: auto;
             background: rgba(0, 0, 0, 0.5);
             border-radius: 8px;
             padding: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .scrollable-list::-webkit-scrollbar {
-            width: 4px;
-        }
-        .scrollable-list::-webkit-scrollbar-thumb {
-            background: var(--chaos-purple);
-            border-radius: 10px;
+            max-height: 100%;
         }
 
         .tag-item {
@@ -193,35 +167,30 @@
             align-items: center;
             background: rgba(255, 255, 255, 0.04);
             border-left: 3px solid var(--chaos-pink);
-            padding: 8px 12px;
-            border-radius: 4px;
+            padding: 10px 14px;
+            border-radius: 6px;
             margin-bottom: 8px;
-            animation: slideIn 0.3s ease;
+            font-size: 0.95rem;
         }
 
         .tag-item span.remove-btn {
             color: var(--chaos-pink);
             cursor: pointer;
             font-weight: bold;
+            font-size: 1.2rem;
             padding: 0 5px;
         }
 
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateX(-15px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-
-        /* --- RIGHT SIDE: THE SACRIFICE STAGE --- */
+        /* --- STAGE PANEL (RIGHT / BOTTOM ON MOBILE) --- */
         .stage-panel {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            height: 100%;
+            min-height: 400px;
             position: relative;
         }
 
-        /* Dynamic Glitching Title */
         .epic-title {
             font-family: 'Cinzel', serif;
             font-size: 3.5rem;
@@ -230,40 +199,21 @@
             letter-spacing: 5px;
             color: #fff;
             text-shadow: 0 0 20px var(--chaos-purple);
-            margin-bottom: 40px;
+            margin-bottom: 30px;
             position: relative;
         }
 
-        .epic-title::before {
-            content: "PANDORA";
-            position: absolute;
-            left: 0; top: 0; width: 100%;
-            color: var(--chaos-pink);
-            z-index: -1;
-            transform: translate(-3px, 1px);
-            opacity: 0.7;
-            animation: title-noise 1.5s infinite linear alternate-reverse;
-        }
-
-        @keyframes title-noise {
-            0% { clip-path: inset(20% 0 30% 0); }
-            50% { clip-path: inset(50% 0 10% 0); }
-            100% { clip-path: inset(5% 0 80% 0); }
-        }
-
-        /* 3D Box Arena */
         .box-theatre {
-            perspective: 1200px;
+            perspective: 1000px;
             width: 100%;
-            height: 320px;
+            height: 260px;
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
         }
 
-        /* Laser Light Beam */
         .nova-beam {
             position: absolute;
             bottom: 50%;
@@ -272,23 +222,21 @@
             background: linear-gradient(to top, var(--chaos-neon), transparent);
             box-shadow: 0 0 30px var(--chaos-neon);
             opacity: 0;
-            transition: all 0.2s ease;
             z-index: 5;
         }
 
         .box-3d {
-            width: 140px;
-            height: 140px;
+            width: 130px;
+            height: 130px;
             position: relative;
             transform-style: preserve-3d;
             transform: rotateX(-25deg) rotateY(45deg);
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
         .box-side {
             position: absolute;
-            width: 140px;
-            height: 140px;
+            width: 130px;
+            height: 130px;
             background: rgba(6, 3, 10, 0.98);
             border: 2px solid var(--chaos-purple);
             box-shadow: inset 0 0 25px rgba(255, 0, 85, 0.4);
@@ -296,32 +244,24 @@
             align-items: center;
             justify-content: center;
             color: var(--chaos-pink);
-            font-size: 3rem;
+            font-size: 2.5rem;
             font-family: 'Cinzel', serif;
         }
 
-        .box-side::before {
-            content: "⚡";
-            position: absolute;
-            font-size: 6rem;
-            color: rgba(112, 0, 255, 0.15);
-        }
+        .f-front  { transform: translateZ(65px); }
+        .f-back   { transform: rotateY(180deg) translateZ(65px); }
+        .f-left   { transform: rotateY(-90deg) translateZ(65px); }
+        .f-right  { transform: rotateY(90deg) translateZ(65px); }
+        .f-top    { transform: rotateX(90deg) translateZ(65px); transform-origin: top; transition: transform 0.6s cubic-bezier(0.68, -0.6, 0.27, 1.6); }
+        .f-bottom { transform: rotateX(-90deg) translateZ(65px); }
 
-        .f-front  { transform: translateZ(70px); }
-        .f-back   { transform: rotateY(180deg) translateZ(70px); }
-        .f-left   { transform: rotateY(-90deg) translateZ(70px); }
-        .f-right  { transform: rotateY(90deg) translateZ(70px); }
-        .f-top    { transform: rotateX(90deg) translateZ(70px); transform-origin: top; transition: transform 0.6s cubic-bezier(0.68, -0.6, 0.27, 1.6); }
-        .f-bottom { transform: rotateX(-90deg) translateZ(70px); }
-
-        /* Stage Animations */
         .stage-panel.charging .box-3d {
             animation: hyper-vortex 0.08s infinite alternate, hyper-spin 1s infinite linear;
         }
 
         @keyframes hyper-vortex {
-            0% { transform: scale(1.15) rotateX(-15deg) rotateY(45deg) translate3d(2px, -2px, 5px); }
-            100% { transform: scale(1.2) rotateX(-25deg) rotateY(50deg) translate3d(-2px, 2px, -5px); }
+            0% { transform: scale(1.1) rotateX(-15deg) rotateY(45deg) translate3d(2px, -2px, 5px); }
+            100% { transform: scale(1.15) rotateX(-25deg) rotateY(50deg) translate3d(-2px, 2px, -5px); }
         }
 
         @keyframes hyper-spin {
@@ -329,60 +269,34 @@
             to { transform: rotateX(-20deg) rotateY(360deg); }
         }
 
-        .stage-panel.open .f-top {
-            transform: rotateX(90deg) rotateX(-140deg) translateZ(70px);
-            border-color: var(--chaos-neon);
-            box-shadow: inset 0 0 40px var(--chaos-neon);
-        }
+        .stage-panel.open .f-top { transform: rotateX(90deg) rotateX(-140deg) translateZ(65px); border-color: var(--chaos-neon); box-shadow: inset 0 0 40px var(--chaos-neon); }
+        .stage-panel.open .box-side:not(.f-top) { border-color: var(--chaos-neon); box-shadow: inset 0 0 35px rgba(0, 255, 170, 0.4); }
+        .stage-panel.open .nova-beam { opacity: 1; height: 1000px; width: 35px; }
 
-        .stage-panel.open .box-side:not(.f-top) {
-            border-color: var(--chaos-neon);
-            box-shadow: inset 0 0 35px rgba(0, 255, 170, 0.4), 0 0 20px rgba(0, 255, 170, 0.2);
-        }
-
-        .stage-panel.open .nova-beam {
-            opacity: 1;
-            height: 800px;
-            width: 40px;
-        }
-
-        /* The Great Summons Button */
         .trigger-button {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.5rem;
-            letter-spacing: 3px;
-            padding: 15px 45px;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            padding: 16px 36px;
             background: #000;
             color: #fff;
             border: 2px solid var(--chaos-neon);
             border-radius: 50px;
             cursor: pointer;
-            position: relative;
-            overflow: hidden;
             box-shadow: 0 0 25px rgba(0, 255, 170, 0.2);
             transition: all 0.3s;
+            width: 100%;
+            max-width: 340px;
+            text-align: center;
         }
 
-        .trigger-button:hover {
-            background: var(--chaos-neon);
-            color: #000;
-            box-shadow: 0 0 45px var(--chaos-neon);
-            transform: translateY(-3px);
-        }
+        .trigger-button:hover { background: var(--chaos-neon); color: #000; box-shadow: 0 0 45px var(--chaos-neon); }
+        .trigger-button:disabled { opacity: 0.2; cursor: not-allowed; }
 
-        .trigger-button:disabled {
-            opacity: 0.2;
-            cursor: not-allowed;
-            transform: none !important;
-        }
-
-        /* --- THE APOCALYPTIC RESULT SCREEN --- */
+        /* --- RESULT SCREEN --- */
         .unveiled-screen {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0; width: 100%; height: 100%;
             background: radial-gradient(circle, rgba(12, 5, 20, 0.98) 30%, #000 100%);
             z-index: 100;
             display: flex;
@@ -391,83 +305,97 @@
             justify-content: center;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.8s ease-in-out;
+            transition: opacity 0.5s ease-in-out;
+            padding: 20px;
         }
 
-        .unveiled-screen.active {
-            opacity: 1;
-            pointer-events: auto;
-            animation: violent-shake 0.4s ease-out;
-        }
+        .unveiled-screen.active { opacity: 1; pointer-events: auto; animation: violent-shake 0.4s ease-out; }
 
         .sub-header {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.2rem;
+            font-size: 1rem;
             color: var(--chaos-gold);
-            letter-spacing: 10px;
-            margin-bottom: 25px;
-            text-transform: uppercase;
-        }
-
-        /* Decrypted Winning Name Board */
-        .winner-vessel {
-            position: relative;
-            margin-bottom: 60px;
+            letter-spacing: 6px;
+            margin-bottom: 20px;
+            text-align: center;
         }
 
         .winner-board {
-            font-family: 'Prompt', sans-serif;
-            font-size: 7rem;
+            font-size: 4.5rem;
             font-weight: 900;
             color: #fff;
-            text-shadow: 0 0 30px var(--chaos-pink), 0 0 60px var(--chaos-purple);
+            text-shadow: 0 0 25px var(--chaos-pink), 0 0 50px var(--chaos-purple);
             text-align: center;
-            letter-spacing: 2px;
+            word-break: break-word;
+            line-height: 1.2;
+            margin-bottom: 40px;
+            max-width: 100%;
         }
 
         @keyframes violent-shake {
-            0% { transform: translate(12px, -10px) rotate(-1deg); filter: hue-rotate(90deg); }
-            20% { transform: translate(-10px, 12px) rotate(1deg); }
-            40% { transform: translate(15px, 15px); }
-            60% { transform: translate(-12px, -12px) rotate(-2deg); }
-            80% { transform: translate(6px, -6px); }
+            0% { transform: translate(7px, -7px); filter: hue-rotate(45deg); }
+            50% { transform: translate(-7px, 7px); }
             100% { transform: translate(0, 0); filter: hue-rotate(0deg); }
         }
 
-        /* Names Shower Overlay during blast */
-        .names-blizzard {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 99;
-            display: none;
-        }
+        .names-blizzard { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 99; display: none; }
         .names-blizzard.active { display: block; }
+        .blizzard-unit { position: absolute; font-family: 'Prompt', sans-serif; font-weight: 900; opacity: 0; white-space: nowrap; }
 
-        .blizzard-unit {
-            position: absolute;
-            font-family: 'Prompt', sans-serif;
-            font-weight: 900;
-            opacity: 0;
-            white-space: nowrap;
+        /* --- 📱 MOBILE RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 850px) {
+            body {
+                overflow-y: auto;
+            }
+            .app-wrapper {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto;
+                gap: 30px;
+                padding: 15px;
+                height: auto;
+                min-height: 100vh;
+            }
+            .console-panel {
+                height: 480px; /* จำกัดความสูงบนมือถือไม่ให้ยาวเกินไป */
+                box-shadow: 0 5px 20px rgba(112, 0, 255, 0.2);
+            }
+            .stage-panel {
+                min-height: 450px;
+                justify-content: flex-start;
+                padding-top: 20px;
+            }
+            .epic-title {
+                font-size: 2.8rem;
+                margin-bottom: 15px;
+            }
+            .box-theatre {
+                height: 220px;
+            }
+            .winner-board {
+                font-size: 3.2rem; /* บีบขนาดชื่อครอบคลุมหน้าจอมือถือ */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .epic-title { font-size: 2.3rem; }
+            .winner-board { font-size: 2.5rem; }
+            .sub-header { font-size: 0.85rem; letter-spacing: 4px; }
+            .trigger-button { font-size: 1.1rem; padding: 14px 28px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Canvas สำหรับเอฟเฟกต์อนุภาคขั้นสูง -->
     <canvas id="chaosCanvas"></canvas>
 
-    <!-- UI แผงควบคุมและฉากรับรอง -->
     <div class="app-wrapper" id="appWrapper">
         
-        <!-- ฝั่งซ้าย: คอนโซลควบคุมรายชื่อ และระบบจดจำ (LocalStorage) -->
+        <!-- แผงคอนโซลควบคุม (ย้ายไปอยู่ด้านบนเมื่อเป็นมือถือ) -->
         <div class="console-panel">
             <div class="console-header">
                 <h2>CONSOLE PANEL</h2>
             </div>
 
-            <!-- หมวดจัดกลุ่ม / เลือกคลังรายชื่อ -->
             <div class="preset-section">
                 <label style="font-size:0.8rem; color:var(--chaos-gold);">คลังรายชื่อที่บันทึกไว้</label>
                 <div class="preset-select-wrapper">
@@ -476,28 +404,24 @@
                     </select>
                 </div>
                 <div style="display:flex; gap:5px; margin-top:8px;">
-                    <input type="text" id="newGroupName" placeholder="ชื่อกลุ่มใหม่..." style="font-size:0.8rem; padding:4px 8px;">
-                    <button class="btn btn-pink" onclick="createGroup()" style="padding:4px 8px; font-size:0.7rem;">สร้างกลุ่ม</button>
+                    <input type="text" id="newGroupName" placeholder="ชื่อกลุ่มใหม่..." style="font-size:0.8rem; padding:6px 8px;">
+                    <button class="btn btn-pink" onclick="createGroup()" style="padding:6px 8px; font-size:0.75rem;">สร้าง</button>
                 </div>
             </div>
 
-            <!-- ช่องเพิ่มชื่อ -->
             <div class="input-group">
                 <input type="text" id="nameInput" placeholder="ใส่ชื่อเป้าหมาย..." onkeypress="handleKeyPress(event)">
                 <button class="btn btn-pink" onclick="addNewName()">เพิ่ม</button>
             </div>
 
-            <!-- ตารางแสดงชื่อแบบ Realtime -->
-            <div class="scrollable-list" id="nameContainer">
-                <!-- รายชื่อจำแลงที่นี่ -->
-            </div>
+            <div class="scrollable-list" id="nameContainer"></div>
 
-            <button class="btn btn-neon" style="width:100%; margin-top:auto;" onclick="clearAllNamesInGroup()">
+            <button class="btn btn-neon" style="width:100%;" onclick="clearAllNamesInGroup()">
                 ชำระล้างรายชื่อทั้งหมด
             </button>
         </div>
 
-        <!-- ฝั่งขวา: เวทีประกอบพิธีกรรมกล่อง 3D -->
+        <!-- เวทีกล่อง 3D แพนโดร่า (อยู่ด้านล่างบนมือถือ มอบประสบการณ์โฟกัสสายตาที่ดี) -->
         <div class="stage-panel" id="stagePanel">
             <div class="epic-title">PANDORA</div>
             
@@ -518,21 +442,16 @@
 
     </div>
 
-    <!-- แผงพายุชื่อจำแลง พุ่งลอยทั่วจอตอนกล่องเปิด -->
     <div class="names-blizzard" id="blizzardRain"></div>
 
-    <!-- หน้าต่างเฉลยผู้โชคร้าย (The Chosen One Screen) -->
     <div class="unveiled-screen" id="unveiledScreen">
         <div class="sub-header">>> THE CHOSEN SACRIFICE <<</div>
-        <div class="winner-vessel">
-            <div class="winner-board" id="winnerLabel">???</div>
-        </div>
+        <div class="winner-board" id="winnerLabel">???</div>
         <button class="trigger-button" style="border-color:var(--chaos-pink); box-shadow:0 0 20px rgba(255,0,85,0.3)" onclick="sealChaosGate()">
             สะกดพลังงานอีกครั้ง
         </button>
     </div>
 
-    <!-- SVG Filters เพื่อความบิดเบี้ยวฉีกขาดเสมือนจริง -->
     <svg style="position: absolute; width: 0; height: 0;">
         <defs>
             <filter id="glitch-displace">
@@ -544,206 +463,88 @@
     </svg>
 
     <script>
-        // === AUDIO SYNTHESIZER ENGINE v2 (Web Audio API) ===
+        // === AUDIO SYNTHESIZER ENGINE v2 ===
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
         function playRiserSound() {
-            // สร้างเสียงแปรปรวนแบบพายุอวกาศกวาดความถี่สูงขึ้นเรื่อย ๆ
             const osc = audioCtx.createOscillator();
             const osc2 = audioCtx.createOscillator();
             const filter = audioCtx.createBiquadFilter();
             const gain = audioCtx.createGain();
-
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(40, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(1400, audioCtx.currentTime + 3.5);
-
-            osc2.type = 'square';
-            osc2.frequency.setValueAtTime(39, audioCtx.currentTime);
-            osc2.frequency.exponentialRampToValueAtTime(1380, audioCtx.currentTime + 3.5);
-
-            filter.type = 'bandpass';
-            filter.frequency.setValueAtTime(100, audioCtx.currentTime);
-            filter.frequency.exponentialRampToValueAtTime(4000, audioCtx.currentTime + 3.5);
-
-            gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
-            gain.gain.linearRampToValueAtTime(0.2, audioCtx.currentTime + 3.5);
-
-            osc.connect(filter);
-            osc2.connect(filter);
-            filter.connect(gain);
-            gain.connect(audioCtx.destination);
-
-            osc.start();
-            osc2.start();
-            osc.stop(audioCtx.currentTime + 3.5);
-            osc2.stop(audioCtx.currentTime + 3.5);
+            osc.type = 'sawtooth'; osc.frequency.setValueAtTime(40, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(1400, audioCtx.currentTime + 3.5);
+            osc2.type = 'square'; osc2.frequency.setValueAtTime(39, audioCtx.currentTime); osc2.frequency.exponentialRampToValueAtTime(1380, audioCtx.currentTime + 3.5);
+            filter.type = 'bandpass'; filter.frequency.setValueAtTime(100, audioCtx.currentTime); filter.frequency.exponentialRampToValueAtTime(4000, audioCtx.currentTime + 3.5);
+            gain.gain.setValueAtTime(0.01, audioCtx.currentTime); gain.gain.linearRampToValueAtTime(0.2, audioCtx.currentTime + 3.5);
+            osc.connect(filter); osc2.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc2.start(); osc.stop(audioCtx.currentTime + 3.5); osc2.stop(audioCtx.currentTime + 3.5);
         }
 
         function playExplosionBlast() {
-            // เสียงระเบิดซับเบสต่ำลึกผสมนอยส์ความถี่ยับเยิน
-            const osc = audioCtx.createOscillator();
-            const noise = audioCtx.createBufferSource();
-            const gainNode = audioCtx.createGain();
-
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(120, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1.5);
-
-            const bufferSize = audioCtx.sampleRate * 1.5;
-            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-            const data = buffer.getChannelData(0);
-            for (let i = 0; i < bufferSize; i++) {
-                data[i] = Math.random() * 2 - 1;
-            }
-            noise.buffer = buffer;
-
-            const noiseFilter = audioCtx.createBiquadFilter();
-            noiseFilter.type = 'lowpass';
-            noiseFilter.frequency.setValueAtTime(800, audioCtx.currentTime);
-            noiseFilter.frequency.exponentialRampToValueAtTime(10, audioCtx.currentTime + 1.2);
-
-            gainNode.gain.setValueAtTime(0.6, audioCtx.currentTime);
-            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1.5);
-
-            osc.connect(gainNode);
-            noise.connect(noiseFilter);
-            noiseFilter.connect(gainNode);
-            gainNode.connect(audioCtx.destination);
-
-            osc.start();
-            noise.start();
-            osc.stop(audioCtx.currentTime + 1.5);
-            noise.stop(audioCtx.currentTime + 1.5);
+            const osc = audioCtx.createOscillator(); const noise = audioCtx.createBufferSource(); const gainNode = audioCtx.createGain();
+            osc.type = 'sine'; osc.frequency.setValueAtTime(120, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1.5);
+            const bufferSize = audioCtx.sampleRate * 1.5; const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate); const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) { data[i] = Math.random() * 2 - 1; }
+            noise.buffer = buffer; const noiseFilter = audioCtx.createBiquadFilter(); noiseFilter.type = 'lowpass'; noiseFilter.frequency.setValueAtTime(800, audioCtx.currentTime); noiseFilter.frequency.exponentialRampToValueAtTime(10, audioCtx.currentTime + 1.2);
+            gainNode.gain.setValueAtTime(0.5, audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1.5);
+            osc.connect(gainNode); noise.connect(noiseFilter); noiseFilter.connect(gainNode); gainNode.connect(audioCtx.destination);
+            osc.start(); noise.start(); osc.stop(audioCtx.currentTime + 1.5); noise.stop(audioCtx.currentTime + 1.5);
         }
 
         function playVictoryArpeggio() {
-            // อาเปจิโอสังเคราะห์ความเร็วสูงแบบไซเบอร์พังค์
-            const notes = [261.63, 311.13, 392.00, 466.16, 523.25, 622.25, 783.99, 932.33]; // C minor 7th scale
-            let time = audioCtx.currentTime;
-            
-            notes.forEach((freq, idx) => {
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(freq, time);
-                
-                gain.gain.setValueAtTime(0.15, time);
-                gain.gain.exponentialRampToValueAtTime(0.001, time + 0.4);
-                
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                
-                osc.start(time);
-                osc.stop(time + 0.4);
-                time += 0.08;
+            const notes = [261.63, 311.13, 392.00, 466.16, 523.25, 622.25, 783.99, 932.33]; let time = audioCtx.currentTime;
+            notes.forEach((freq) => {
+                const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+                osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, time); gain.gain.setValueAtTime(0.15, time); gain.gain.exponentialRampToValueAtTime(0.001, time + 0.4);
+                osc.connect(gain); gain.connect(audioCtx.destination); osc.start(time); osc.stop(time + 0.4); time += 0.08;
             });
         }
 
-        // === SYSTEM DATABASE: ROSTERS (LOCAL STORAGE) ===
-        let rosters = {
-            default: []
-        };
+        // === SYSTEM DATABASE (LOCAL STORAGE) ===
+        let rosters = { default: [] };
         let currentGroup = 'default';
 
         function initDatabase() {
             const stored = localStorage.getItem('pandora_rosters');
-            if (stored) {
-                try {
-                    rosters = JSON.parse(stored);
-                } catch(e) {
-                    console.error('คลังเก็บข้อมูลล้มเหลว กำลังสร้างฐานข้อมูลใหม่...');
-                }
-            }
-            refreshGroupDropdown();
-            loadPresetGroup();
+            if (stored) { try { rosters = JSON.parse(stored); } catch(e) { console.error(e); } }
+            refreshGroupDropdown(); loadPresetGroup();
         }
 
-        function saveDatabase() {
-            localStorage.setItem('pandora_rosters', JSON.stringify(rosters));
-        }
+        function saveDatabase() { localStorage.setItem('pandora_rosters', JSON.stringify(rosters)); }
 
         function refreshGroupDropdown() {
-            const dropdown = document.getElementById('groupSelect');
-            dropdown.innerHTML = '';
+            const dropdown = document.getElementById('groupSelect'); dropdown.innerHTML = '';
             for (let key in rosters) {
-                const opt = document.createElement('option');
-                opt.value = key;
-                opt.textContent = key === 'default' ? 'กลุ่มเริ่มต้น (Default)' : key;
-                opt.selected = (key === currentGroup);
-                dropdown.appendChild(opt);
+                const opt = document.createElement('option'); opt.value = key; opt.textContent = key === 'default' ? 'กลุ่มเริ่มต้น' : key; opt.selected = (key === currentGroup); dropdown.appendChild(opt);
             }
         }
 
         function createGroup() {
-            const nameInput = document.getElementById('newGroupName');
-            const groupName = nameInput.value.trim();
-            if (!groupName) return;
-            if (rosters[groupName]) {
-                alert('กลุ่มชื่อนี้มีอยู่แล้วในคลังมิติ!');
-                return;
-            }
-            rosters[groupName] = [];
-            currentGroup = groupName;
-            nameInput.value = '';
-            saveDatabase();
-            refreshGroupDropdown();
-            loadPresetGroup();
+            const nameInput = document.getElementById('newGroupName'); const groupName = nameInput.value.trim();
+            if (!groupName || rosters[groupName]) return;
+            rosters[groupName] = []; currentGroup = groupName; nameInput.value = ''; saveDatabase(); refreshGroupDropdown(); loadPresetGroup();
         }
 
-        function loadPresetGroup() {
-            const dropdown = document.getElementById('groupSelect');
-            currentGroup = dropdown.value;
-            renderRosterList();
-        }
+        function loadPresetGroup() { const dropdown = document.getElementById('groupSelect'); currentGroup = dropdown.value; renderRosterList(); }
 
         function addNewName() {
-            const input = document.getElementById('nameInput');
-            const newName = input.value.trim();
-            if (!newName) return;
-            
-            rosters[currentGroup].push(newName);
-            input.value = '';
-            saveDatabase();
-            renderRosterList();
+            const input = document.getElementById('nameInput'); const newName = input.value.trim(); if (!newName) return;
+            rosters[currentGroup].push(newName); input.value = ''; saveDatabase(); renderRosterList();
         }
 
-        function handleKeyPress(e) {
-            if (e.key === 'Enter') addNewName();
-        }
-
-        function removeNameFromGroup(index) {
-            rosters[currentGroup].splice(index, 1);
-            saveDatabase();
-            renderRosterList();
-        }
-
-        function clearAllNamesInGroup() {
-            if (confirm('คุณแน่ใจหรือไม่ว่าต้องการชำระล้างรายชื่อวิญญาณในกลุ่มนี้ทิ้งทั้งหมด?')) {
-                rosters[currentGroup] = [];
-                saveDatabase();
-                renderRosterList();
-            }
-        }
+        function handleKeyPress(e) { if (e.key === 'Enter') addNewName(); }
+        function removeNameFromGroup(index) { rosters[currentGroup].splice(index, 1); saveDatabase(); renderRosterList(); }
+        function clearAllNamesInGroup() { if (confirm('ชำระล้างรายชื่อทั้งหมดในกลุ่มนี้?')) { rosters[currentGroup] = []; saveDatabase(); renderRosterList(); } }
 
         function renderRosterList() {
-            const container = document.getElementById('nameContainer');
-            container.innerHTML = '';
-            const activeList = rosters[currentGroup] || [];
-            
-            activeList.forEach((name, i) => {
-                const tag = document.createElement('div');
-                tag.className = 'tag-item';
-                tag.innerHTML = `
-                    <span>${name}</span>
-                    <span class="remove-btn" onclick="removeNameFromGroup(${i})">×</span>
-                `;
+            const container = document.getElementById('nameContainer'); container.innerHTML = '';
+            (rosters[currentGroup] || []).forEach((name, i) => {
+                const tag = document.createElement('div'); tag.className = 'tag-item';
+                tag.innerHTML = `<span>${name}</span><span class="remove-btn" onclick="removeNameFromGroup(${i})">×</span>`;
                 container.appendChild(tag);
             });
         }
 
-        // === ULTIMATE SACRIFICE CHAMBER (PANDORA RANDOMIZER LOGIC) ===
+        // === CHAOS RANDOMIZER LOGIC ===
         const stagePanel = document.getElementById('stagePanel');
         const summonBtn = document.getElementById('summonBtn');
         const appWrapper = document.getElementById('appWrapper');
@@ -756,329 +557,136 @@
 
         function summonChaosGate() {
             const currentList = rosters[currentGroup] || [];
-            if (currentList.length < 2) {
-                alert('ต้องใช้จิตวิญญาณอย่างน้อย 2 รายชื่อขึ้นไปในการทำพิธีเปิดกล่อง!');
-                return;
-            }
-
+            if (currentList.length < 2) { alert('ต้องมีอย่างน้อย 2 รายชื่อเพื่อเริ่มพิธี!'); return; }
             if (audioCtx.state === 'suspended') audioCtx.resume();
 
-            currentStatus = 'charging';
-            summonBtn.disabled = true;
-            stagePanel.className = 'stage-panel charging';
-            
-            // เร่งพลังงาน Canvas และกระดุกตัวกล้อง
-            particleSpeedMultiplier = 15;
-            spawnRunesFrequency = 1;
-            
+            currentStatus = 'charging'; summonBtn.disabled = true; stagePanel.className = 'stage-panel charging';
+            particleSpeedMultiplier = 12; spawnRunesFrequency = 2;
             playRiserSound();
 
-            // มิติเกิดความปั่นป่วน (เพิ่มค่า Glitch ผ่าน SVG Filter)
             let glitchIntense = 0;
             const glitchInterval = setInterval(() => {
-                glitchIntense += 1.5;
-                displaceMap.setAttribute('scale', glitchIntense);
-                document.body.classList.add('glitch-tear-active');
+                glitchIntense += 1.5; displaceMap.setAttribute('scale', glitchIntense); document.body.classList.add('glitch-tear-active');
             }, 60);
 
-            // เมื่อชาร์จเสร็จ 3.5 วินาที
             setTimeout(() => {
-                clearInterval(glitchInterval);
-                displaceMap.setAttribute('scale', '0');
-                document.body.classList.remove('glitch-tear-active');
+                clearInterval(glitchInterval); displaceMap.setAttribute('scale', '0'); document.body.classList.remove('glitch-tear-active');
+                stagePanel.className = 'stage-panel open'; playExplosionBlast(); triggerExplosiveConfetti();
+                blizzardRain.innerHTML = ''; blizzardRain.className = 'names-blizzard active'; pourNamesBlizzard();
 
-                // ปะทุเปิดกล่อง!
-                stagePanel.className = 'stage-panel open';
-                playExplosionBlast();
-                triggerExplosiveConfetti();
-
-                // ปล่อยฝนอักขระพายุชื่อลอยกวาดเต็มจอ
-                blizzardRain.innerHTML = '';
-                blizzardRain.className = 'names-blizzard active';
-                pourNamesBlizzard();
-
-                // ย้ายเข้าสู่หน้าสรุปผลในอีก 1.8 วินาที
                 setTimeout(() => {
-                    blizzardRain.className = 'names-blizzard'; // หยุดพายุชื่อ
-                    appWrapper.classList.add('fade-out');
-
-                    // สุ่มผู้โชคดีอย่างสมบูรณ์แบบ
-                    const winner = currentList[Math.floor(Math.random() * currentList.length)];
-                    decryptWinnerName(winner);
-
-                    setTimeout(() => {
-                        unveiledScreen.classList.add('active');
-                        playVictoryArpeggio();
-                    }, 500);
-
-                }, 1800);
-
+                    blizzardRain.className = 'names-blizzard'; appWrapper.classList.add('fade-out');
+                    const winner = currentList[Math.floor(Math.random() * currentList.length)]; decryptWinnerName(winner);
+                    setTimeout(() => { unveiledScreen.classList.add('active'); playVictoryArpeggio(); }, 400);
+                }, 1600);
             }, 3500);
         }
 
         function sealChaosGate() {
-            unveiledScreen.classList.remove('active');
-            appWrapper.classList.remove('fade-out');
-            stagePanel.className = 'stage-panel';
-            summonBtn.disabled = false;
-            currentStatus = 'idle';
-            particleSpeedMultiplier = 1;
-            spawnRunesFrequency = 15;
+            unveiledScreen.classList.remove('active'); appWrapper.classList.remove('fade-out');
+            stagePanel.className = 'stage-panel'; summonBtn.disabled = false; currentStatus = 'idle';
+            particleSpeedMultiplier = 1; spawnRunesFrequency = 15;
         }
 
-        // === EXTRA HIGH-END GFX: NAMES BLIZZARD & DECRYPT EFFECT ===
-
+        // === EXTRA HIGH-END GFX ===
         function pourNamesBlizzard() {
-            const activeList = rosters[currentGroup] || [];
-            const screenW = window.innerWidth;
-            const screenH = window.innerHeight;
-
-            for (let i = 0; i < 120; i++) {
-                const span = document.createElement('div');
-                span.className = 'blizzard-unit';
-                span.textContent = activeList[Math.floor(Math.random() * activeList.length)];
+            const activeList = rosters[currentGroup] || []; const screenW = window.innerWidth; const screenH = window.innerHeight;
+            for (let i = 0; i < 80; i++) {
+                const span = document.createElement('div'); span.className = 'blizzard-unit'; span.textContent = activeList[Math.floor(Math.random() * activeList.length)];
                 blizzardRain.appendChild(span);
-
-                const sourceX = screenW / 2;
-                const sourceY = screenH / 2;
-                
-                const angle = Math.random() * Math.PI * 2;
-                const velocity = Math.random() * 30 + 10;
-                
-                const destX = sourceX + Math.cos(angle) * screenW * 0.9;
-                const destY = sourceY + Math.sin(angle) * screenH * 0.9;
-
-                span.style.left = `${sourceX}px`;
-                span.style.top = `${sourceY}px`;
-                span.style.fontSize = `${Math.random() * 2.5 + 1}rem`;
+                const sourceX = screenW / 2; const sourceY = screenH / 2;
+                const angle = Math.random() * Math.PI * 2; const velocity = Math.random() * 25 + 5;
+                const destX = sourceX + Math.cos(angle) * screenW * 0.8; const destY = sourceY + Math.sin(angle) * screenH * 0.8;
+                span.style.left = `${sourceX}px`; span.style.top = `${sourceY}px`; span.style.fontSize = `${Math.random() * 1.8 + 1}rem`;
                 span.style.color = Math.random() > 0.4 ? 'var(--chaos-neon)' : 'var(--chaos-pink)';
-                span.style.textShadow = `0 0 10px ${Math.random() > 0.4 ? 'var(--chaos-neon)' : 'var(--chaos-pink)'}`;
-
                 span.animate([
-                    { transform: 'translate(0, 0) scale(0.2) rotate(0deg)', opacity: 1 },
-                    { transform: `translate(${destX - sourceX}px, ${destY - sourceY}px) scale(1.5) rotate(${Math.random() * 720 - 360}deg)`, opacity: 0 }
-                ], {
-                    duration: 1000 + Math.random() * 1000,
-                    easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)',
-                    delay: Math.random() * 400,
-                    fill: 'forwards'
-                });
+                    { transform: 'translate(0, 0) scale(0.3) rotate(0deg)', opacity: 1 },
+                    { transform: `translate(${destX - sourceX}px, ${destY - sourceY}px) scale(1.3) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], { duration: 1200 + Math.random() * 600, easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)', fill: 'forwards' });
             }
         }
 
         function decryptWinnerName(targetName) {
-            let loopCounter = 0;
-            const keys = '☠☣⚡卍⚚☯⚙★✦✧ABCDEกขคฆงจฉชซฌญดตถทธนบปผฝพฟภมยรลวศษสหฬอฮ';
+            let loopCounter = 0; const keys = '☠☣⚡卍⚚☯⚙★✦✧ABCDEกขคฆงจฉชซฌญดตถทธนบปผฝพฟภมยรลวศษสหฬอฮ';
             const decryptInterval = setInterval(() => {
-                winnerLabel.textContent = targetName
-                    .split('')
-                    .map((char, index) => {
-                        if (index < loopCounter) return targetName[index];
-                        return keys[Math.floor(Math.random() * keys.length)];
-                    })
-                    .join('');
-
-                if (loopCounter >= targetName.length) clearInterval(decryptInterval);
-                loopCounter += 1 / 4;
+                winnerLabel.textContent = targetName.split('').map((char, index) => {
+                    if (index < loopCounter) return targetName[index]; return keys[Math.floor(Math.random() * keys.length)];
+                }).join('');
+                if (loopCounter >= targetName.length) clearInterval(decryptInterval); loopCounter += 1 / 3;
             }, 60);
         }
 
-        // === ADVANCED CANVAS PHYSICS ENGINE (VORTEX & LIGHT SHOCKWAVES) ===
-        const canvas = document.getElementById('chaosCanvas');
-        const ctx = canvas.getContext('2d');
-        
-        let elements = [];
-        let particleSpeedMultiplier = 1;
-        let spawnRunesFrequency = 15;
-
-        function adaptCanvasSize() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', adaptCanvasSize);
-        adaptCanvasSize();
-
-        const runicLibrary = ['☠', '☣', '⚡', 'Ω', 'Ψ', 'Φ', '★', '☣', '☢', '☯', '⚚', '卍'];
+        // === CANVAS PHYSICS ENGINE ===
+        const canvas = document.getElementById('chaosCanvas'); const ctx = canvas.getContext('2d');
+        let elements = []; let particleSpeedMultiplier = 1; let spawnRunesFrequency = 15;
+        function adaptCanvasSize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', adaptCanvasSize); adaptCanvasSize();
+        const runicLibrary = ['☠', '☣', '⚡', 'Ω', 'Ψ', '★', '☣', '☯'];
 
         class MagicRune {
-            constructor(spawnExplosive = false) {
-                this.isExplosive = spawnExplosive;
-                this.reset();
-            }
-
+            constructor(spawnExplosive = false) { this.isExplosive = spawnExplosive; this.reset(); }
             reset() {
-                const screenCenterX = canvas.width / 2;
-                const screenCenterY = canvas.height / 2;
-
+                const screenCenterX = canvas.width / 2; const screenCenterY = canvas.height / 2;
                 if (this.isExplosive) {
-                    // ละอองระเบิดพุ่งออกจากกล่องใจกลาง
-                    this.x = screenCenterX;
-                    this.y = screenCenterY;
-                    const trajectoryAngle = Math.random() * Math.PI * 2;
-                    const radialPower = Math.random() * 20 + 8;
-                    this.vx = Math.cos(trajectoryAngle) * radialPower;
-                    this.vy = Math.sin(trajectoryAngle) * radialPower;
-                    this.size = Math.random() * 18 + 8;
-                    this.alpha = 1;
-                    this.lifetime = 0.015 + Math.random() * 0.01;
-                    this.color = Math.random() > 0.5 ? '#00ffaa' : '#ff0055';
+                    this.x = screenCenterX; this.y = screenCenterY; const trajectoryAngle = Math.random() * Math.PI * 2; const radialPower = Math.random() * 15 + 5;
+                    this.vx = Math.cos(trajectoryAngle) * radialPower; this.vy = Math.sin(trajectoryAngle) * radialPower; this.size = Math.random() * 14 + 6;
+                    this.alpha = 1; this.lifetime = 0.02 + Math.random() * 0.01; this.color = Math.random() > 0.5 ? '#00ffaa' : '#ff0055';
                     this.text = runicLibrary[Math.floor(Math.random() * runicLibrary.length)];
                 } else if (currentStatus === 'charging') {
-                    // กำลังชาร์จ พลังงานจะถูกดูดเข้าไปที่กล่อง
-                    const angle = Math.random() * Math.PI * 2;
-                    const radius = Math.max(canvas.width, canvas.height) * 0.6;
-                    this.x = screenCenterX + Math.cos(angle) * radius;
-                    this.y = screenCenterY + Math.sin(angle) * radius;
-                    this.vx = 0;
-                    this.vy = 0;
-                    this.size = Math.random() * 10 + 5;
-                    this.alpha = Math.random() * 0.7 + 0.3;
-                    this.color = Math.random() > 0.5 ? '#7000ff' : '#00ffaa';
-                    this.text = runicLibrary[Math.floor(Math.random() * runicLibrary.length)];
+                    const angle = Math.random() * Math.PI * 2; const radius = Math.max(canvas.width, canvas.height) * 0.5;
+                    this.x = screenCenterX + Math.cos(angle) * radius; this.y = screenCenterY + Math.sin(angle) * radius;
+                    this.vx = 0; this.vy = 0; this.size = Math.random() * 8 + 4; this.alpha = Math.random() * 0.7 + 0.3;
+                    this.color = Math.random() > 0.5 ? '#7000ff' : '#00ffaa'; this.text = runicLibrary[Math.floor(Math.random() * runicLibrary.length)];
                 } else {
-                    // สภาพแวดล้อมสงบ ลอยล่องขึ้นเรื่อย ๆ
-                    this.x = Math.random() * canvas.width;
-                    this.y = canvas.height + 20;
-                    this.vx = (Math.random() - 0.5) * 1.5;
-                    this.vy = -Math.random() * 2.2 - 0.5;
-                    this.size = Math.random() * 12 + 6;
-                    this.alpha = Math.random() * 0.5 + 0.1;
-                    this.color = Math.random() > 0.5 ? '#7000ff' : '#ff0055';
-                    this.text = runicLibrary[Math.floor(Math.random() * runicLibrary.length)];
+                    this.x = Math.random() * canvas.width; this.y = canvas.height + 20; this.vx = (Math.random() - 0.5) * 1;
+                    this.vy = -Math.random() * 1.8 - 0.4; this.size = Math.random() * 10 + 5; this.alpha = Math.random() * 0.4 + 0.1;
+                    this.color = Math.random() > 0.5 ? '#7000ff' : '#ff0055'; this.text = runicLibrary[Math.floor(Math.random() * runicLibrary.length)];
                 }
             }
-
             update() {
-                const destX = canvas.width / 2;
-                const destY = canvas.height / 2;
-
+                const destX = canvas.width / 2; const destY = canvas.height / 2;
                 if (this.isExplosive) {
-                    this.x += this.vx;
-                    this.y += this.vy;
-                    this.vx *= 0.97; // ลู่ลมชะลอความเร็ว
-                    this.vy *= 0.97;
-                    this.alpha -= this.lifetime;
+                    this.x += this.vx; this.y += this.vy; this.vx *= 0.96; this.vy *= 0.96; this.alpha -= this.lifetime;
                 } else if (currentStatus === 'charging') {
-                    // คำนวณแรงดึงพายุหมุนกล่อง
-                    const dx = destX - this.x;
-                    const dy = destY - this.y;
-                    const distance = Math.sqrt(dx*dx + dy*dy);
-                    
-                    if (distance < 30) {
-                        this.reset();
-                    } else {
-                        // ดึงเข้าศูนย์กลางและสร้างการวนขอบ
-                        const pullForce = 0.08;
-                        this.vx += (dx / distance) * pullForce;
-                        this.vy += (dy / distance) * pullForce;
-                        
-                        // วิ่งวนรอบแกน
-                        const tangentX = -dy / distance;
-                        const tangentY = dx / distance;
-                        this.vx += tangentX * 0.15;
-                        this.vy += tangentY * 0.15;
-
-                        this.x += this.vx * particleSpeedMultiplier;
-                        this.y += this.vy * particleSpeedMultiplier;
-                        this.vx *= 0.95;
-                        this.vy *= 0.95;
+                    const dx = destX - this.x; const dy = destY - this.y; const distance = Math.sqrt(dx*dx + dy*dy);
+                    if (distance < 20) { this.reset(); } else {
+                        this.vx += (dx / distance) * 0.06; this.vy += (dy / distance) * 0.06;
+                        this.x += (this.vx + (-dy / distance) * 0.12) * particleSpeedMultiplier;
+                        this.y += (this.vy + (dx / distance) * 0.12) * particleSpeedMultiplier;
+                        this.vx *= 0.94; this.vy *= 0.94;
                     }
                 } else {
-                    this.x += this.vx * particleSpeedMultiplier;
-                    this.y += this.vy * particleSpeedMultiplier;
-                    if (this.y < -20) this.reset();
+                    this.x += this.vx * particleSpeedMultiplier; this.y += this.vy * particleSpeedMultiplier; if (this.y < -20) this.reset();
                 }
             }
-
             draw() {
-                ctx.save();
-                ctx.globalAlpha = this.alpha;
-                ctx.fillStyle = this.color;
-                ctx.shadowBlur = 15;
-                ctx.shadowColor = this.color;
-                ctx.font = `${this.size}px 'Orbitron'`;
-                ctx.fillText(this.text, this.x, this.y);
-                ctx.restore();
+                ctx.save(); ctx.globalAlpha = this.alpha; ctx.fillStyle = this.color; ctx.font = `${this.size}px 'Orbitron'`;
+                ctx.fillText(this.text, this.x, this.y); ctx.restore();
             }
         }
 
-        // ก่อตั้งละอองวิเศษเริ่มต้น
-        for (let i = 0; i < 150; i++) {
-            elements.push(new MagicRune());
-        }
+        for (let i = 0; i < 100; i++) elements.push(new MagicRune());
+        function triggerExplosiveConfetti() { for (let i = 0; i < 150; i++) elements.push(new MagicRune(true)); }
 
-        function triggerExplosiveConfetti() {
-            // สเปเชียลเอฟเฟกต์สร้างเศษดวงดาวระเบิด 250 ดวงทันควัน
-            for (let i = 0; i < 250; i++) {
-                elements.push(new MagicRune(true));
-            }
-        }
-
-        // คลื่นวงแหวน Shockwave กระจายตัว
         class RadiantWave {
-            constructor() {
-                this.x = canvas.width / 2;
-                this.y = canvas.height / 2;
-                this.radius = 1;
-                this.alpha = 1;
-                this.growthSpeed = 22;
-                this.color = '0, 255, 170';
-            }
-
-            update() {
-                this.radius += this.growthSpeed;
-                this.alpha -= 0.015;
-            }
-
+            constructor() { this.x = canvas.width / 2; this.y = canvas.height / 2; this.radius = 1; this.alpha = 1; }
+            update() { this.radius += 18; this.alpha -= 0.02; }
             draw() {
-                ctx.save();
-                ctx.globalAlpha = this.alpha;
-                ctx.strokeStyle = `rgba(${this.color}, ${this.alpha})`;
-                ctx.lineWidth = 15;
-                ctx.shadowBlur = 40;
-                ctx.shadowColor = `rgb(${this.color})`;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.stroke();
-                ctx.restore();
+                ctx.save(); ctx.globalAlpha = this.alpha; ctx.strokeStyle = `rgba(0, 255, 170, ${this.alpha})`; ctx.lineWidth = 8;
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
             }
         }
-
         let shockwaves = [];
 
         function renderChaosEnvironment() {
-            // สร้างเอฟเฟกต์ภาพเบลอตามหาง
-            ctx.fillStyle = 'rgba(2, 1, 5, 0.15)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            // วาดคลื่นช็อกเวฟ
-            shockwaves = shockwaves.filter(wave => wave.alpha > 0);
-            shockwaves.forEach(wave => {
-                wave.update();
-                wave.draw();
-            });
-
-            // ตรวจสอบและวาดละอองโบราณ
-            elements = elements.filter(p => !p.isExplosive || p.alpha > 0);
-            elements.forEach(p => {
-                p.update();
-                p.draw();
-            });
-
-            // สร้างเพิ่มเติมเมื่อละลายหมด
-            if (elements.filter(p => !p.isExplosive).length < 150) {
-                elements.push(new MagicRune());
-            }
-
-            // ถ้าเปิดกล่องแล้ว จุดระเบิดคลื่น Shockwave เป็นระยะ
-            if (currentStatus === 'charging' && Math.random() < 0.05) {
-                shockwaves.push(new RadiantWave());
-            }
-
+            ctx.fillStyle = 'rgba(2, 1, 5, 0.2)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            shockwaves = shockwaves.filter(w => w.alpha > 0); shockwaves.forEach(w => { w.update(); w.draw(); });
+            elements = elements.filter(p => !p.isExplosive || p.alpha > 0); elements.forEach(p => { p.update(); p.draw(); });
+            if (elements.filter(p => !p.isExplosive).length < 100) elements.push(new MagicRune());
+            if (currentStatus === 'charging' && Math.random() < 0.06) shockwaves.push(new RadiantWave());
             requestAnimationFrame(renderChaosEnvironment);
         }
 
-        // เริ่มสตาร์ทระบบฐานข้อมูลและหน้าสัมผัส
         initDatabase();
         renderChaosEnvironment();
     </script>
